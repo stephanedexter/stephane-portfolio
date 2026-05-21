@@ -35,12 +35,12 @@ export default function Home() {
       </div>
 
       {/* NAVBAR */}
-      <nav className="fixed top-0 w-full backdrop-blur-md bg-black/20 border-b border-white/10 z-50">
+      <nav className="fixed top-0 w-full backdrop-blur-md bg-black/20 border-b border-white/10 z-20">
 
         <div className="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
           
           <h1 className="text-2xl font-bold">
-          Dexter Stephane METSANOU TSAFACK
+          MTDS
 
           </h1>
 
