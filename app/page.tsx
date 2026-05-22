@@ -42,75 +42,24 @@ export default function Home() {
         animate="visible"
         className="max-w-7xl mx-auto min-h-[80vh] flex flex-col justify-center"
       >
-        <div className="grid lg:grid-cols-2 gap-20 items-center">
-          <div>
-            <p className="text-purple-400 uppercase tracking-[0.3em] mb-5">
-              Operations Research • Data Science • Healthcare Systems
-            </p>
+        <div className="flex flex-col items-center text-center">
 
-            <h1 className="text-5xl md:text-7xl font-black leading-tight mb-8">
-              Dexter Stephane
-              <span className="text-purple-400"> METSANOU TSAFACK</span>
-            </h1>
+          {/* PHOTO + STATS */}
 
-            <p className="text-gray-300 text-xl leading-relaxed mb-10 max-w-3xl">
-              PhD researcher in Operations Research and Data Science working on
-              healthcare digital twins, patient pathway modeling,
-              discrete-event simulation, optimization and process mining for
-              decision support in healthcare systems.
-            </p>
+          <div className="relative mb-16">
 
-            <div className="flex flex-wrap gap-5">
-              <a
-                href="/projects"
-                className="inline-flex items-center gap-2 bg-purple-600 hover:bg-purple-500 transition px-8 py-4 rounded-2xl text-lg font-semibold"
-              >
-                View Projects
-                <ArrowRight size={20} />
-              </a>
-
-              <a
-                href="/cvp.pdf"
-                download="Stephane_METSANOU_CV.pdf"
-                className="inline-flex items-center gap-2 border border-white/20 hover:bg-white hover:text-black transition px-8 py-4 rounded-2xl text-lg"
-              >
-                <Download size={20} />
-                Download CV
-              </a>
-            </div>
-
-            <div className="flex gap-5 mt-8">
-              <a
-                href="https://github.com/stephanedexter"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-white/10 border border-white/10 p-3 rounded-2xl hover:border-purple-500 transition"
-              >
-                <User size={22} />
-              </a>
-
-              <a
-                href="https://www.linkedin.com/in/stephane-metsanou-750395114/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-white/10 border border-white/10 p-3 rounded-2xl hover:border-purple-500 transition"
-              >
-                <Link size={22} />
-              </a>
-            </div>
-          </div>
-
-          <div className="relative">
             <div className="absolute inset-0 bg-purple-600 blur-[120px] opacity-20 rounded-full"></div>
 
-            <div className="relative bg-white/5 border border-white/10 rounded-[40px] p-10 backdrop-blur-md">
+            <div className="relative bg-white/5 border border-white/8 rounded-[40px] p-10 backdrop-blur-md">
+
               <img
                 src="/photo.png"
                 alt="Dexter Stephane METSANOU TSAFACK"
                 className="w-35 h-50 rounded-full object-cover mx-auto mb-8 border-4 border-purple-500 shadow-2xl shadow-purple-500/30"
               />
 
-              <div className="grid grid-cols-2 gap-5 text-center">
+              <div className="grid grid-cols-4 gap-10 text-center">
+
                 <div className="bg-black/20 border border-white/10 rounded-2xl p-5">
                   <p className="text-3xl font-bold text-purple-300">PhD</p>
                   <p className="text-gray-400 text-sm">Researcher</p>
@@ -130,10 +79,82 @@ export default function Home() {
                   <p className="text-3xl font-bold text-pink-300">DT</p>
                   <p className="text-gray-400 text-sm">Digital Twin</p>
                 </div>
+
               </div>
+
             </div>
+
           </div>
-        </div>
+
+          {/* TEXT */}
+
+          <p className="text-purple-400 uppercase tracking-[0.3em] mb-5">
+            Operations Research • Data Science • Healthcare Systems
+          </p>
+
+          <h1 className="text-5xl md:text-7xl font-black leading-tight mb-8">
+            Dexter Stephane
+            <span className="text-purple-400"> METSANOU TSAFACK</span>
+          </h1>
+
+          <p className="text-gray-300 text-xl leading-relaxed mb-10 max-w-3xl">
+            PhD researcher in Operations Research and Data Science working on
+            healthcare digital twins, patient pathway modeling,
+            discrete-event simulation, optimization and process mining for
+            decision support in healthcare systems.
+          </p>
+
+          {/* BUTTONS */}
+
+          <div className="flex flex-wrap gap-5 justify-center">
+
+            <a
+              href="/projects"
+              className="inline-flex items-center gap-2 bg-purple-600 hover:bg-purple-500 transition px-8 py-4 rounded-2xl text-lg font-semibold"
+            >
+              View Projects
+              <ArrowRight size={20} />
+            </a>
+
+            <a
+              href="/cvp.pdf"
+              download="Stephane_METSANOU_CV.pdf"
+              className="inline-flex items-center gap-2 border border-white/20 hover:bg-white hover:text-black transition px-8 py-4 rounded-2xl text-lg"
+            >
+              <Download size={20} />
+              Download CV
+            </a>
+
+          </div>
+
+          {/* SOCIALS */}
+
+          <div className="flex gap-5 mt-8">
+
+            <a
+              href="https://github.com/stephanedexter"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-white/10 border border-white/10 p-3 rounded-2xl hover:border-purple-500 transition"
+            >
+              <User size={22} />
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/stephane-metsanou-750395114/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-white/10 border border-white/10 p-3 rounded-2xl hover:border-purple-500 transition"
+            >
+              <Link size={22} />
+            </a>
+
+          </div>
+
+          </div>
+
+
+
       </motion.section>
 
       <motion.section
