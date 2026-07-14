@@ -41,7 +41,7 @@ export default function Home() {
               <img
                 src="/photo.png"
                 alt="Dexter Stephane METSANOU TSAFACK"
-                className="w-36 h-36 sm:w-30 sm:h-40 rounded-full object-cover mx-auto mb-6 sm:mb-8 border-4 border-[var(--accent)] shadow-2xl shadow-orange-500/20"
+                className="w-30 h-40 sm:w-30 sm:h-40 rounded-full object-cover mx-auto mb-6 sm:mb-8 border-4 border-[var(--accent)] shadow-2xl shadow-orange-500/20"
               />
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 md:gap-10 text-center">
