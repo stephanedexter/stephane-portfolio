@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
-import ThemeToggle from "@/components/theme-toggle";
-import LanguageToggle from "@/components/language-toggle";
+import { Providers } from "@/components/providers";
 import Navbar from "@/components/navbar";
-
+import Footer from "@/components/footer";
+import { defaultLocale, getDictionary, isLocale } from "@/lib/i18n";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,225 +17,99 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Dexter Stephane METSANOU TSAFACK | Operations Research & Data Science",
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://stephane-portfolio.vercel.app";
 
-  description:
-    "PhD researcher in Operations Research and Data Science specializing in healthcare digital twins, patient pathway modeling, optimization, simulation, and process mining.",
+async function getLocaleFromCookies() {
+  const cookieStore = await cookies();
+  const cookieLocale = cookieStore.get("locale")?.value;
+  return isLocale(cookieLocale) ? cookieLocale : defaultLocale;
+}
 
-  keywords: [
-    "Operations Research",
-    "Data Science",
-    "Optimization",
-    "Healthcare Digital Twin",
-    "Simulation",
-    "Process Mining",
-    "Machine Learning",
-    "Patient Pathways",
-    "Healthcare Analytics",
-  ],
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocaleFromCookies();
+  const t = getDictionary(locale);
 
-  authors: [
-    {
-      name: "Dexter Stephane METSANOU TSAFACK",
-    },
-  ],
+  return {
+    metadataBase: new URL(siteUrl),
+    title: t.metaTitle,
+    description: t.metaDescription,
 
-  openGraph: {
-    title:
-      "Dexter Stephane METSANOU TSAFACK | Operations Research & Data Science",
-  
-    description:
-      "PhD researcher specializing in healthcare digital twins, optimization, simulation and process mining.",
-  
-    url: "https://vercel.com/dexter-stephane-metsanous-projects/stephane-portfolio",
-  
-    siteName: "Dexter Stephane Portfolio",
-  
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Dexter Stephane Portfolio",
-      },
+    keywords: [
+      "Operations Research",
+      "Data Science",
+      "Optimization",
+      "Healthcare Digital Twin",
+      "Simulation",
+      "Process Mining",
+      "Machine Learning",
+      "Patient Pathways",
+      "Healthcare Analytics",
     ],
-  
-    locale: "en_US",
-    type: "website",
-  },
-  
-  twitter: {
-    card: "summary_large_image",
-    title:
-      "Dexter Stephane METSANOU TSAFACK | Operations Research & Data Science",
-  
-    description:
-      "Healthcare digital twins, optimization, simulation and process mining.",
-  
-    images: ["/og-image.png"],
-  },
-};
 
-export default function RootLayout({
+    authors: [{ name: "Dexter Stephane METSANOU TSAFACK" }],
+
+    openGraph: {
+      title: t.metaTitle,
+      description: t.metaDescription,
+      url: "/",
+      siteName: "Dexter Stephane Portfolio",
+      images: [
+        {
+          url: "/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: "Dexter Stephane Portfolio",
+        },
+      ],
+      locale: locale === "fr" ? "fr_FR" : "en_US",
+      type: "website",
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title: t.metaTitle,
+      description: t.metaDescription,
+      images: ["/og-image.png"],
+    },
+  };
+}
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = await getLocaleFromCookies();
+
   return (
     <html
-      lang="en"
+      lang={locale}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <body>
-      <ThemeProvider>
+        <Providers initialLocale={locale}>
+          <main className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] relative overflow-hidden">
+            {/* BACKGROUND */}
 
-      <main className="min-h-screen bg-[#050816] text-white relative overflow-hidden">
-
-        {/* BACKGROUND */}
-
-        <div className="absolute inset-0 -z-10">
-
-          <div className="absolute top-[-200px] left-[-200px] w-[500px] h-[500px] bg-purple-600 rounded-full blur-[150px] opacity-30"></div>
-
-          <div className="absolute bottom-[-200px] right-[-200px] w-[500px] h-[500px] bg-blue-600 rounded-full blur-[150px] opacity-30"></div>
-
-        </div>
-
-        {/* NAVBAR */}
-
-        <Navbar />
-
-        {/* PAGE CONTENT */}
-
-        <div className="pt-24 flex-1">
-          {children}
-        </div>
-
-        {/* FOOTER */}
-
-        <footer className="border-t border-white/10 bg-black/20 backdrop-blur-md mt-24">
-
-          <div className="max-w-7xl mx-auto px-6 py-12">
-
-            <div className="grid md:grid-cols-3 gap-12">
-
-              {/* LEFT */}
-
-              <div>
-
-                <h2 className="text-2xl font-bold mb-4">
-                  Dexter Stephane
-                </h2>
-
-                <p className="text-gray-400 leading-relaxed">
-                  PhD researcher in Operations Research & Data Science
-                  specializing in healthcare digital twins,
-                  simulation, optimization and process mining.
-                </p>
-
-              </div>
-
-              {/* CENTER */}
-
-              <div>
-
-                <h3 className="text-lg font-semibold mb-5">
-                  Navigation
-                </h3>
-
-                <div className="flex flex-col gap-3 text-gray-400">
-
-                  <a href="/" className="hover:text-white transition">
-                    Home
-                  </a>
-
-                  <a href="/about" className="hover:text-white transition">
-                    About
-                  </a>
-
-                  <a href="/research" className="hover:text-white transition">
-                    Research
-                  </a>
-
-                  <a href="/projects" className="hover:text-white transition">
-                    Projects
-                  </a>
-
-                  <a href="/blog" className="hover:text-white transition">
-                    Blog
-                  </a>
-
-                  <a href="/contact" className="hover:text-white transition">
-                    Contact
-                  </a>
-
-                </div>
-
-              </div>
-
-              {/* RIGHT */}
-
-              <div>
-
-                <h3 className="text-lg font-semibold mb-5">
-                  Connect
-                </h3>
-
-                <div className="flex flex-col gap-3 text-gray-400">
-
-                  <a
-                    href="mailto:stephanedexter20@gmail.com"
-                    className="hover:text-white transition"
-                  >
-                    stephanedexter20@gmail.com
-                  </a>
-
-                  <a
-                    href="https://github.com/stephanedexter"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-white transition"
-                  >
-                    GitHub
-                  </a>
-
-                  <a
-                    href="https://www.linkedin.com/in/stephane-metsanou-750395114/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-white transition"
-                  >
-                    LinkedIn
-                  </a>
-
-                </div>
-
-              </div>
-
+            <div className="absolute inset-0 -z-10">
+              <div className="absolute top-[-200px] left-[-200px] w-[500px] h-[500px] bg-[var(--bg-blob-1)] rounded-full blur-[180px] opacity-25"></div>
+              <div className="absolute bottom-[-200px] right-[-200px] w-[500px] h-[500px] bg-[var(--bg-blob-2)] rounded-full blur-[180px] opacity-25"></div>
             </div>
 
-            {/* BOTTOM */}
+            {/* NAVBAR */}
 
-            <div className="border-t border-white/10 mt-12 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
+            <Navbar />
 
-              <p>
-                © 2026 Dexter Stephane METSANOU TSAFACK.
-                All rights reserved.
-              </p>
+            {/* PAGE CONTENT */}
 
-              <p>
-                Built with Next.js, TailwindCSS & Framer Motion.
-              </p>
+            <div className="pt-24 flex-1">{children}</div>
 
-            </div>
+            {/* FOOTER */}
 
-          </div>
-
-        </footer>
-
-      </main>
-      </ThemeProvider>
+            <Footer />
+          </main>
+        </Providers>
       </body>
     </html>
   );

@@ -1,8 +1,83 @@
 @import "tailwindcss";
 
+/*
+  Cheerful, calming palette (light by default).
+  Every color that changes between light/dark mode lives here as a
+  CSS variable, redefined under .dark (the class next-themes toggles
+  on <html>). Components reference these via Tailwind arbitrary values,
+  e.g. bg-[var(--surface)], so the whole site re-themes from this file.
+*/
+
 :root {
-  --background: #050816;
-  --foreground: #ffffff;
+  /* base */
+  --bg-base: #f7f5ff;
+  --bg-blob-1: #c4b5fd; /* soft lavender */
+  --bg-blob-2: #99f6e4; /* soft mint */
+
+  /* surfaces (glass cards, nav, footer) */
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-strong: rgba(255, 255, 255, 0.92);
+  --surface-border: rgba(30, 41, 59, 0.08);
+  --nav-bg: rgba(255, 255, 255, 0.72);
+
+  /* text */
+  --text-primary: #1e2340;
+  --text-secondary: #5b6478;
+  --text-muted: #8a93a6;
+
+  /* primary accent (buttons, links, highlights) — warm coral/orange */
+  --accent: #fb7a4a;
+  --accent-strong: #f4653a;
+  --accent-contrast: #ffffff;
+
+  /* decorative hues, used for chips / tags / small highlights */
+  --hue-violet: #7c3aed;
+  --hue-sky: #0284c7;
+  --hue-emerald: #059669;
+  --hue-rose: #db2777;
+  --hue-amber: #d97706;
+  --hue-cyan: #0891b2;
+
+  /* soft translucent backgrounds for the hues above */
+  --hue-violet-soft: rgba(124, 58, 237, 0.12);
+  --hue-sky-soft: rgba(2, 132, 199, 0.12);
+  --hue-emerald-soft: rgba(5, 150, 105, 0.12);
+  --hue-rose-soft: rgba(219, 39, 119, 0.12);
+  --hue-amber-soft: rgba(217, 119, 6, 0.12);
+  --hue-cyan-soft: rgba(8, 145, 178, 0.12);
+}
+
+.dark {
+  --bg-base: #221a38;
+  --bg-blob-1: #7c3aed;
+  --bg-blob-2: #14b8a6;
+
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-strong: rgba(255, 255, 255, 0.1);
+  --surface-border: rgba(255, 255, 255, 0.12);
+  --nav-bg: rgba(24, 17, 40, 0.6);
+
+  --text-primary: #f3f0ff;
+  --text-secondary: #c7c2de;
+  --text-muted: #948fb0;
+
+  --accent: #fb923c;
+  --accent-strong: #fdba74;
+  --accent-contrast: #1e2340;
+
+  --hue-violet: #c4b5fd;
+  --hue-sky: #7dd3fc;
+  --hue-emerald: #6ee7b7;
+  --hue-rose: #f9a8d4;
+  --hue-amber: #fcd34d;
+  --hue-cyan: #67e8f9;
+
+  --hue-violet-soft: rgba(196, 181, 253, 0.16);
+  --hue-sky-soft: rgba(125, 211, 252, 0.16);
+  --hue-emerald-soft: rgba(110, 231, 183, 0.16);
+  --hue-rose-soft: rgba(249, 168, 212, 0.16);
+  --hue-amber-soft: rgba(252, 211, 77, 0.16);
+  --hue-cyan-soft: rgba(103, 232, 249, 0.16);
 }
 
 html {
@@ -10,7 +85,8 @@ html {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--bg-base);
+  color: var(--text-primary);
   font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }

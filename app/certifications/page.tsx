@@ -1,6 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
+import { ChevronDown } from "lucide-react";
+import { useTranslations } from "@/components/locale-provider";
 
 const fadeUp = {
   hidden: {
@@ -17,60 +20,13 @@ const fadeUp = {
   },
 };
 
-const certifications = [
-  {
-    title: "Google Data Analytics Professional Certificate",
-    organization: "Google",
-    description:
-      "Data analytics, data visualization, SQL, spreadsheets and business intelligence.",
-    gradient: "from-blue-500 to-cyan-600",
-    verify: "#",
-  },
-
-  {
-    title: "PwC Data Analysis & Presentation Skills",
-    organization: "PwC",
-    description:
-      "Business analytics, reporting and professional data presentation.",
-    gradient: "from-yellow-500 to-orange-600",
-    verify: "#",
-  },
-
-  {
-    title: "Data Science in Python",
-    organization: "Python",
-    description:
-      "Data preprocessing, machine learning and data visualization techniques.",
-    gradient: "from-green-500 to-emerald-700",
-    verify: "#",
-  },
-
-  {
-    title: "Deep Learning with PyTorch",
-    organization: "PyTorch",
-    description:
-      "Deep learning and image segmentation using PyTorch frameworks.",
-    gradient: "from-orange-500 to-red-600",
-    verify: "#",
-  },
-
-  {
-    title: "Deep Learning with Keras",
-    organization: "Keras",
-    description:
-      "Neural networks, training pipelines and deep learning architectures.",
-    gradient: "from-pink-500 to-purple-700",
-    verify: "#",
-  },
-
-
-
-];
-
 export default function CertificationsPage() {
+  const t = useTranslations();
+  const { certifications, common } = t;
+  const [expanded, setExpanded] = useState<string | null>(null);
+
   return (
     <main className="px-6 py-24 overflow-hidden">
-
       {/* HERO */}
 
       <motion.section
@@ -79,23 +35,19 @@ export default function CertificationsPage() {
         animate="visible"
         className="max-w-7xl mx-auto mb-32"
       >
-
-        <p className="text-purple-400 uppercase tracking-[0.3em] mb-4">
-          Certifications
+        <p className="text-[var(--accent)] uppercase tracking-[0.3em] mb-4">
+          {certifications.eyebrow}
         </p>
 
         <h1 className="text-5xl md:text-7xl font-black leading-tight mb-8 max-w-5xl">
-          Professional
-          <span className="text-purple-400"> Certifications </span>
-          & Training
+          {certifications.titlePrefix}
+          <span className="text-[var(--accent)]"> {certifications.titleHighlight} </span>
+          {certifications.titleSuffix}
         </h1>
 
-        <p className="text-gray-300 text-xl leading-relaxed max-w-4xl">
-          Certifications and professional learning experiences
-          in data science, artificial intelligence,
-          optimization and analytics.
+        <p className="text-[var(--text-secondary)] text-xl leading-relaxed max-w-4xl">
+          {certifications.intro}
         </p>
-
       </motion.section>
 
       {/* GRID */}
@@ -107,71 +59,93 @@ export default function CertificationsPage() {
         viewport={{ once: true }}
         className="max-w-7xl mx-auto"
       >
-
         <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-8">
+          {certifications.items.map((certification) => {
+            const isOpen = expanded === certification.title;
 
-          {certifications.map((certification) => (
-
-            <div
-              key={certification.title}
-              className="group relative bg-white/5 border border-white/10 rounded-[32px] overflow-hidden backdrop-blur-md hover:border-purple-500 transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_0_40px_rgba(168,85,247,0.35)]"
-            >
-
-              {/* TOP */}
-
+            return (
               <div
-                  className={`h-52 bg-gradient-to-br ${certification.gradient} relative overflow-hidden group-hover:scale-105 transition duration-700`}
+                key={certification.title}
+                className="group relative bg-[var(--surface)] border border-[var(--surface-border)] rounded-[32px] overflow-hidden backdrop-blur-md hover:border-[var(--accent)] transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_0_40px_rgba(251,122,74,0.3)]"
               >
+                {/* TOP */}
 
-                <div className="absolute inset-0 bg-black/10"></div>
-
-                <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
-
-              </div>
-
-              {/* CONTENT */}
-
-              <div className="p-8">
-
-                <p className="text-purple-300 uppercase tracking-widest text-sm mb-3">
-                  {certification.organization}
-                </p>
-
-                <h2 className="text-2xl font-bold mb-5 group-hover:text-purple-300 transition">
-                  {certification.title}
-                </h2>
-
-                <p className="text-gray-300 leading-relaxed mb-8">
-                  {certification.description}
-                </p>
-
-                <div className="flex gap-4">
-
-                  <a
-                    href={certification.verify}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bg-purple-600 hover:bg-purple-500 transition px-5 py-3 rounded-xl text-sm font-semibold"
-                  >
-                    Verify Credential
-                  </a>
-
-                  <button className="border border-white/20 hover:bg-white hover:text-black transition px-5 py-3 rounded-xl text-sm">
-                    Certificate
-                  </button>
-
+                <div
+                  className={`h-52 bg-gradient-to-br ${certification.gradient} relative overflow-hidden group-hover:scale-105 transition duration-700`}
+                >
+                  <div className="absolute inset-0 bg-black/5"></div>
+                  <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-white/20 rounded-full blur-2xl"></div>
                 </div>
 
+                {/* CONTENT */}
+
+                <div className="p-8">
+                  <p className="text-[var(--accent)] uppercase tracking-widest text-sm mb-3">
+                    {certification.organization}
+                  </p>
+
+                  <h2 className="text-2xl font-bold mb-5 group-hover:text-[var(--accent)] transition">
+                    {certification.title}
+                  </h2>
+
+                  <p className="text-[var(--text-secondary)] leading-relaxed mb-8">
+                    {certification.description}
+                  </p>
+
+                  {isOpen && (
+                    <div className="mb-8 space-y-4 border-t border-[var(--surface-border)] pt-6">
+                      <div className="flex flex-wrap gap-2">
+                        {certification.skills.map((skill) => (
+                          <span
+                            key={skill}
+                            className="bg-[var(--surface-strong)] border border-[var(--surface-border)] px-3 py-1 rounded-full text-xs text-[var(--text-secondary)]"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                      <p className="text-[var(--text-muted)] text-sm">{certification.issued}</p>
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap gap-4">
+                    <a
+                      href={certification.verify}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-[var(--accent)] hover:bg-[var(--accent-strong)] text-[var(--accent-contrast)] transition px-5 py-3 rounded-xl text-sm font-semibold"
+                    >
+                      {common.verifyCredential}
+                    </a>
+
+                    {certification.pdf && (
+                      <a
+                        href={certification.pdf}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 border border-[var(--surface-border)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition px-5 py-3 rounded-xl text-sm"
+                      >
+                        {common.certificatePdf}
+                      </a>
+                    )}
+
+                    <button
+                      onClick={() => setExpanded(isOpen ? null : certification.title)}
+                      className="inline-flex items-center gap-2 border border-[var(--surface-border)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition px-5 py-3 rounded-xl text-sm"
+                    >
+                      {isOpen ? common.close : common.certificate}
+                      <ChevronDown
+                        size={16}
+                        className={`transition-transform ${isOpen ? "rotate-180" : ""}`}
+                      />
+                    </button>
+                  </div>
+                </div>
               </div>
-
-            </div>
-
-          ))}
-
+            );
+          })}
         </div>
-
       </motion.section>
-
     </main>
   );
 }

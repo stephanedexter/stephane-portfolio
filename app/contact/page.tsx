@@ -1,8 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, MapPin, User, Link } from "lucide-react";
+import { Mail, MapPin, User, Link as LinkIcon } from "lucide-react";
 import { useState } from "react";
+import { useTranslations } from "@/components/locale-provider";
 
 const fadeUp = {
   hidden: {
@@ -20,10 +21,12 @@ const fadeUp = {
 };
 
 export default function ContactPage() {
-const [status, setStatus] = useState("");
+  const t = useTranslations();
+  const { contact } = t;
+  const [status, setStatus] = useState("");
+
   return (
     <main className="px-6 py-24 overflow-hidden">
-
       {/* HERO */}
 
       <motion.section
@@ -32,21 +35,16 @@ const [status, setStatus] = useState("");
         animate="visible"
         className="max-w-7xl mx-auto mb-24"
       >
-
-        <p className="text-purple-400 uppercase tracking-[0.3em] mb-4">
-          Contact
-        </p>
+        <p className="text-[var(--accent)] uppercase tracking-[0.3em] mb-4">{contact.eyebrow}</p>
 
         <h1 className="text-5xl md:text-7xl font-black leading-tight mb-8 max-w-5xl">
-          Let’s
-          <span className="text-purple-400"> Connect </span>
+          {contact.titlePrefix}
+          <span className="text-[var(--accent)]"> {contact.titleHighlight} </span>
         </h1>
 
-        <p className="text-gray-300 text-xl leading-relaxed max-w-4xl">
-          Open to research collaborations, academic opportunities,
-          optimization projects and healthcare analytics discussions.
+        <p className="text-[var(--text-secondary)] text-xl leading-relaxed max-w-4xl">
+          {contact.intro}
         </p>
-
       </motion.section>
 
       {/* CONTENT */}
@@ -58,183 +56,155 @@ const [status, setStatus] = useState("");
         viewport={{ once: true }}
         className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-10"
       >
-
         {/* LEFT */}
 
-        <div className="bg-white/5 border border-white/10 rounded-[40px] p-10 backdrop-blur-md">
-
-          <h2 className="text-3xl font-bold mb-10">
-            Contact Information
-          </h2>
+        <div className="bg-[var(--surface)] border border-[var(--surface-border)] rounded-[40px] p-10 backdrop-blur-md">
+          <h2 className="text-3xl font-bold mb-10">{contact.infoTitle}</h2>
 
           <div className="space-y-8">
-
             <div className="flex items-start gap-5">
-
-              <div className="bg-purple-500/20 p-4 rounded-2xl">
-                <Mail className="text-purple-300" />
+              <div
+                className="p-4 rounded-2xl"
+                style={{ backgroundColor: "var(--hue-violet-soft)" }}
+              >
+                <Mail style={{ color: "var(--hue-violet)" }} />
               </div>
 
               <div>
-                <p className="text-gray-400 mb-2">
-                  Email
-                </p>
+                <p className="text-[var(--text-secondary)] mb-2">{contact.emailLabel}</p>
 
                 <a
                   href="mailto:stephanedexter20@gmail.com"
-                  className="text-lg hover:text-purple-300 transition"
+                  className="text-lg hover:text-[var(--accent)] transition"
                 >
                   stephanedexter20@gmail.com
                 </a>
               </div>
-
             </div>
 
             <div className="flex items-start gap-5">
-
-              <div className="bg-blue-500/20 p-4 rounded-2xl">
-                <Link className="text-blue-300" />
+              <div className="p-4 rounded-2xl" style={{ backgroundColor: "var(--hue-sky-soft)" }}>
+                <LinkIcon style={{ color: "var(--hue-sky)" }} />
               </div>
 
               <div>
-                <p className="text-gray-400 mb-2">
-                  LinkedIn
-                </p>
+                <p className="text-[var(--text-secondary)] mb-2">{contact.linkedinLabel}</p>
 
                 <a
                   href="https://www.linkedin.com/in/stephane-metsanou-750395114/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-lg hover:text-blue-300 transition"
+                  className="text-lg hover:text-[var(--accent)] transition"
                 >
-                  View Profile
+                  {contact.linkedinValue}
                 </a>
               </div>
-
             </div>
 
             <div className="flex items-start gap-5">
-
-              <div className="bg-gray-500/20 p-4 rounded-2xl">
-                <User className="text-gray-300" />
+              <div className="bg-[var(--surface-strong)] p-4 rounded-2xl">
+                <User className="text-[var(--text-secondary)]" />
               </div>
 
               <div>
-                <p className="text-gray-400 mb-2">
-                  GitHub
-                </p>
+                <p className="text-[var(--text-secondary)] mb-2">{contact.githubLabel}</p>
 
                 <a
                   href="https://github.com/stephanedexter"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-lg hover:text-white transition"
+                  className="text-lg hover:text-[var(--accent)] transition"
                 >
                   github.com/stephanedexter
                 </a>
               </div>
-
             </div>
 
             <div className="flex items-start gap-5">
-
-              <div className="bg-green-500/20 p-4 rounded-2xl">
-                <MapPin className="text-green-300" />
+              <div
+                className="p-4 rounded-2xl"
+                style={{ backgroundColor: "var(--hue-emerald-soft)" }}
+              >
+                <MapPin style={{ color: "var(--hue-emerald)" }} />
               </div>
 
               <div>
-                <p className="text-gray-400 mb-2">
-                  Location
-                </p>
+                <p className="text-[var(--text-secondary)] mb-2">{contact.locationLabel}</p>
 
-                <p className="text-lg">
-                  Tours, France
-                </p>
+                <p className="text-lg">{contact.locationValue}</p>
               </div>
-
             </div>
-
           </div>
-
         </div>
 
         {/* RIGHT */}
 
-        <div className="bg-white/5 border border-white/10 rounded-[40px] p-10 backdrop-blur-md">
+        <div className="bg-[var(--surface)] border border-[var(--surface-border)] rounded-[40px] p-10 backdrop-blur-md">
+          <h2 className="text-3xl font-bold mb-10">{contact.formTitle}</h2>
 
-          <h2 className="text-3xl font-bold mb-10">
-            Send a Message
-          </h2>
-
-
-        <form
+          <form
             className="space-y-6"
             onSubmit={async (e) => {
-                e.preventDefault();
+              e.preventDefault();
 
-                const form = e.currentTarget;
-                const formData = new FormData(form);
+              const form = e.currentTarget;
+              const formData = new FormData(form);
 
+              try {
                 const response = await fetch("https://formspree.io/f/mbdbyoev", {
-                method: "POST",
-                body: formData,
-                headers: {
+                  method: "POST",
+                  body: formData,
+                  headers: {
                     Accept: "application/json",
-                },
+                  },
                 });
 
                 if (response.ok) {
-                setStatus("Message sent successfully ✅");
-                form.reset();
+                  setStatus(contact.successMessage);
+                  form.reset();
                 } else {
-                setStatus("Something went wrong. Please try again.");
+                  setStatus(contact.errorMessage);
                 }
+              } catch {
+                setStatus(contact.errorMessage);
+              }
             }}
-            >
-
-            
+          >
             <input
               type="text"
               name="name"
-              placeholder="Your Name"
+              placeholder={contact.namePlaceholder}
               required
-              className="w-full bg-black/20 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-purple-500 transition"
+              className="w-full bg-[var(--surface-strong)] border border-[var(--surface-border)] rounded-2xl px-6 py-4 outline-none focus:border-[var(--accent)] transition"
             />
 
             <input
               type="email"
               name="email"
-              placeholder="Your Email"
+              placeholder={contact.emailPlaceholder}
               required
-              className="w-full bg-black/20 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-purple-500 transition"
+              className="w-full bg-[var(--surface-strong)] border border-[var(--surface-border)] rounded-2xl px-6 py-4 outline-none focus:border-[var(--accent)] transition"
             />
 
             <textarea
-              name="massage"
-              placeholder="Your Message"
+              name="message"
+              placeholder={contact.messagePlaceholder}
               required
               rows={6}
-              className="w-full bg-black/20 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-purple-500 transition resize-none"
+              className="w-full bg-[var(--surface-strong)] border border-[var(--surface-border)] rounded-2xl px-6 py-4 outline-none focus:border-[var(--accent)] transition resize-none"
             />
 
             <button
               type="submit"
-              className="bg-purple-600 hover:bg-purple-500 transition px-8 py-4 rounded-2xl font-semibold"
+              className="bg-[var(--accent)] hover:bg-[var(--accent-strong)] text-[var(--accent-contrast)] transition px-8 py-4 rounded-2xl font-semibold"
             >
-              Send Message
+              {contact.sendMessage}
             </button>
-            {status && (
-            <p className="text-green-300 mt-4">
-                {status}
-            </p>
-            )}
 
+            {status && <p className="text-[var(--hue-emerald)] mt-4">{status}</p>}
           </form>
-
         </div>
-
       </motion.section>
-
     </main>
   );
 }
