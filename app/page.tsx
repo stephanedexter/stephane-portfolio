@@ -37,23 +37,27 @@ export default function Home() {
           <div className="relative mb-16">
             <div className="absolute inset-0 bg-[var(--accent)] blur-[120px] opacity-20 rounded-full"></div>
 
-            <div className="relative bg-[var(--surface)] border border-[var(--surface-border)] rounded-[40px] p-10 backdrop-blur-md">
+            <div className="relative bg-[var(--surface)] border border-[var(--surface-border)] rounded-[40px] p-5 sm:p-10 backdrop-blur-md">
               <img
                 src="/photo.png"
                 alt="Dexter Stephane METSANOU TSAFACK"
-                className="w-30 h-40 rounded-full object-cover mx-auto mb-8 border-4 border-[var(--accent)] shadow-2xl shadow-orange-500/20"
+                className="w-36 h-36 sm:w-30 sm:h-40 rounded-full object-cover mx-auto mb-6 sm:mb-8 border-4 border-[var(--accent)] shadow-2xl shadow-orange-500/20"
               />
 
-              <div className="grid grid-cols-4 gap-10 text-center">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 md:gap-10 text-center">
                 {t.home.stats.map((stat, index) => (
                   <div
                     key={stat.label}
-                    className="bg-[var(--surface-strong)] border border-[var(--surface-border)] rounded-2xl p-5"
+                    className="bg-[var(--surface-strong)] border border-[var(--surface-border)] rounded-2xl p-3 sm:p-5 min-w-0"
                   >
-                    <p className={`text-3xl font-bold ${statColors[index % statColors.length]}`}>
+                    <p
+                      className={`text-xl sm:text-2xl md:text-3xl font-bold ${statColors[index % statColors.length]}`}
+                    >
                       {stat.value}
                     </p>
-                    <p className="text-[var(--text-secondary)] text-sm">{stat.label}</p>
+                    <p className="text-[var(--text-secondary)] text-xs sm:text-sm leading-snug break-words">
+                      {stat.label}
+                    </p>
                   </div>
                 ))}
               </div>
