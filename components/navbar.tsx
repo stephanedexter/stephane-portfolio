@@ -16,7 +16,7 @@ export default function Navbar() {
       <nav className="fixed top-0 w-full backdrop-blur-md bg-[var(--nav-bg)] border-b border-[var(--surface-border)] z-50">
         <div className="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
           <a href="/" className="text-2xl font-bold">
-            Dexter Stephane
+            Dexter. S METSANOU
           </a>
 
           {/* DESKTOP */}

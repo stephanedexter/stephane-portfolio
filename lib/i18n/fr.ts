@@ -4,7 +4,7 @@ export const fr: Dictionary = {
   locale: "fr",
   metaTitle: "Dexter Stephane METSANOU TSAFACK | Recherche Opérationnelle & Data Science",
   metaDescription:
-    "Doctorant en recherche opérationnelle et data science, spécialisé dans les jumeaux numériques en santé, la modélisation des parcours patients, l'optimisation, la simulation et le process mining.",
+    "Ingénieur d'études, Doctorant en recherche opérationnelle et data science, spécialisé dans les jumeaux numériques en santé, la modélisation des parcours patients, l'optimisation, la simulation et le process mining.",
 
   nav: {
     home: "Accueil",
@@ -19,7 +19,7 @@ export const fr: Dictionary = {
   },
 
   footer: {
-    bio: "Doctorant en recherche opérationnelle et data science, spécialisé dans les jumeaux numériques en santé, la simulation, l'optimisation et le process mining.",
+    bio: "Ingénieur d'études, doctorant en recherche opérationnelle et data science, spécialisé dans les jumeaux numériques en santé, la simulation, l'optimisation et le process mining.",
     navigationTitle: "Navigation",
     connectTitle: "Contact",
     location: "Tours, France",
@@ -52,9 +52,9 @@ export const fr: Dictionary = {
     namePrefix: "Dexter Stephane",
     nameSuffix: "METSANOU TSAFACK",
     intro:
-      "Doctorant en recherche opérationnelle et data science, travaillant sur les jumeaux numériques en santé, la modélisation des parcours patients, la simulation à événements discrets, l'optimisation et le process mining pour l'aide à la décision dans les systèmes de santé.",
+      "Ingénieur d'études, doctorant en recherche opérationnelle et data science, travaillant sur les jumeaux numériques en santé, la modélisation des parcours patients, la simulation à événements discrets, l'optimisation et le process mining pour l'aide à la décision dans les systèmes de santé.",
     stats: [
-      { value: "PhD", label: "Chercheur" },
+      { value: "Ingénieur d'études", label: "Doctorant" },
       { value: "RO", label: "Optimisation" },
       { value: "IA", label: "Data Science" },
       { value: "JN", label: "Jumeau Numérique" },
@@ -87,7 +87,7 @@ export const fr: Dictionary = {
     titleHighlight: "Recherche Opérationnelle",
     titleSuffix: "& Data Science",
     intro:
-      "Doctorant spécialisé dans les jumeaux numériques en santé, la modélisation des parcours patients, le process mining, la simulation et l'optimisation des systèmes de santé.",
+      "Ingénieur d'études, doctorant spécialisé dans les jumeaux numériques en santé, la modélisation des parcours patients, le process mining, la simulation et l'optimisation des systèmes de santé.",
     chips: ["Jumeaux Numériques", "Optimisation", "Simulation", "Process Mining"],
     infoCard: {
       field: "Domaine du doctorat",

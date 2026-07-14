@@ -4,7 +4,7 @@ export const en: Dictionary = {
   locale: "en",
   metaTitle: "Dexter Stephane METSANOU TSAFACK | Operations Research & Data Science",
   metaDescription:
-    "PhD researcher in Operations Research and Data Science specializing in healthcare digital twins, patient pathway modeling, optimization, simulation, and process mining.",
+    "Research engineer, PhD student in Operations Research and Data Science specializing in healthcare digital twins, patient pathway modeling, optimization, simulation, and process mining.",
 
   nav: {
     home: "Home",
@@ -19,7 +19,7 @@ export const en: Dictionary = {
   },
 
   footer: {
-    bio: "PhD researcher in Operations Research & Data Science specializing in healthcare digital twins, simulation, optimization and process mining.",
+    bio: "Research engineer, PhD student in Operations Research & Data Science specializing in healthcare digital twins, simulation, optimization and process mining.",
     navigationTitle: "Navigation",
     connectTitle: "Connect",
     location: "Tours, France",
@@ -52,9 +52,9 @@ export const en: Dictionary = {
     namePrefix: "Dexter Stephane",
     nameSuffix: "METSANOU TSAFACK",
     intro:
-      "PhD researcher in Operations Research and Data Science working on healthcare digital twins, patient pathway modeling, discrete-event simulation, optimization and process mining for decision support in healthcare systems.",
+      "Research engineer, PhD student in Operations Research and Data Science working on healthcare digital twins, patient pathway modeling, discrete-event simulation, optimization and process mining for decision support in healthcare systems.",
     stats: [
-      { value: "PhD", label: "Researcher" },
+      { value: "Research engineer", label: "PhD Student" },
       { value: "OR", label: "Optimization" },
       { value: "AI", label: "Data Science" },
       { value: "DT", label: "Digital Twin" },
@@ -87,7 +87,7 @@ export const en: Dictionary = {
     titleHighlight: "Operations Research",
     titleSuffix: "& Data Science",
     intro:
-      "PhD researcher specializing in healthcare digital twins, patient pathway modeling, process mining, simulation and optimization for healthcare systems.",
+      "Research engineer, PhD student specializing in healthcare digital twins, patient pathway modeling, process mining, simulation and optimization for healthcare systems.",
     chips: ["Digital Twins", "Optimization", "Simulation", "Process Mining"],
     infoCard: {
       field: "PhD Field",

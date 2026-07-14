@@ -11,7 +11,7 @@ export default function Footer() {
         <div className="grid md:grid-cols-3 gap-12">
           {/* LEFT */}
           <div>
-            <h2 className="text-2xl font-bold mb-4">Dexter Stephane</h2>
+            <h2 className="text-2xl font-bold mb-4">Dexter Stephane METSANOU TSAFACK</h2>
             <p className="text-[var(--text-secondary)] leading-relaxed">{t.footer.bio}</p>
           </div>
 

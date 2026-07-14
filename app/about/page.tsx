@@ -84,8 +84,8 @@ export default function AboutPage() {
             <div className="relative bg-[var(--surface)] border border-[var(--surface-border)] backdrop-blur-md rounded-[40px] p-10">
               <img
                 src="/photo.png"
-                alt="Dexter Stephane"
-                className="w-52 h-52 rounded-full object-cover mx-auto mb-8 border-4 border-[var(--accent)] shadow-2xl shadow-orange-500/20"
+                alt="Dexter Stephane METSANOU TSAFACK"
+                className="w-52 h-70 rounded-full object-cover mx-auto mb-8 border-4 border-[var(--accent)] shadow-2xl shadow-orange-500/20"
               />
 
               <div className="space-y-5 text-[var(--text-secondary)]">
